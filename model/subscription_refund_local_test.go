@@ -69,7 +69,7 @@ func TestLocalSubscriptionRefundMatrix(t *testing.T) {
 			}
 			var version string
 			require.NoError(t, db.Raw(query).Scan(&version).Error)
-			t.Logf("database version: %s", version)
+			t.Logf("tested database: %s %s", dialect, version)
 
 			t.Run("refund_once_and_duplicate", func(t *testing.T) {
 				sub, records := seedLocalRefund(t, db, 1)
